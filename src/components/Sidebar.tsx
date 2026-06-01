@@ -1,0 +1,69 @@
+import { NavLink, useLocation } from 'react-router-dom';
+import type { NavItem } from '../data/navigation';
+import { sidebarNav } from '../data/navigation';
+import logo from '../assets/L-Design-Logo.svg';
+import './Sidebar.css';
+
+function SidebarItem({ item, depth = 0 }: { item: NavItem; depth?: number }) {
+  const location = useLocation();
+  const isActive = location.pathname === item.path;
+  const isParentActive =
+    item.children?.some(
+      (child) =>
+        location.pathname === child.path ||
+        child.children?.some((grandchild) => location.pathname === grandchild.path)
+    ) ?? false;
+
+  const hasChildren = item.children && item.children.length > 0;
+  const isExpanded = isActive || isParentActive;
+
+  return (
+    <li className="sidebar-item">
+      <NavLink
+        to={item.path}
+        className={`sidebar-link sidebar-link--depth-${depth} ${
+          isActive ? 'sidebar-link--active' : ''
+        } ${isParentActive ? 'sidebar-link--parent-active' : ''} ${
+          hasChildren && depth === 0 ? 'sidebar-link--category' : ''
+        }`}
+      >
+        {item.label}
+      </NavLink>
+      {hasChildren && isExpanded && (
+        <ul className="sidebar-children">
+          {item.children!.map((child) => (
+            <SidebarItem key={child.path} item={child} depth={depth + 1} />
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+export default function Sidebar() {
+  const location = useLocation();
+
+  // Find which top-level section we're in
+  const sectionKey = Object.keys(sidebarNav).find((key) =>
+    location.pathname.startsWith(key)
+  );
+  const sectionItems = sectionKey ? sidebarNav[sectionKey] : [];
+
+  return (
+    <aside className="sidebar" aria-label="Site navigation">
+      <NavLink to="/" className="sidebar-logo" aria-label="Leland Design home">
+        <img src={logo} alt="Leland Design" />
+      </NavLink>
+
+      {sectionItems.length > 0 && (
+        <nav className="sidebar-nav">
+          <ul className="sidebar-list">
+            {sectionItems.map((item) => (
+              <SidebarItem key={item.path} item={item} />
+            ))}
+          </ul>
+        </nav>
+      )}
+    </aside>
+  );
+}

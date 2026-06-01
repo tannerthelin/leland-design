@@ -1,0 +1,110 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+  padding: var(--space-8) var(--space-6) var(--space-8) var(--space-8);
+}
+
+/* Hide scrollbar */
+.sidebar {
+  scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Logo */
+.sidebar-logo {
+  display: block;
+  margin-bottom: var(--space-8);
+  transition: opacity var(--transition-fast);
+}
+
+.sidebar-logo:hover {
+  opacity: 0.7;
+}
+
+.sidebar-logo img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+/* Sub-navigation */
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sidebar-children {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+/* Links */
+.sidebar-link {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+  padding: var(--space-1) 0;
+  transition: color var(--transition-fast);
+}
+
+.sidebar-link:hover {
+  color: var(--color-text-primary);
+}
+
+/* Category headings (top-level items with children) */
+.sidebar-link--category {
+  font-weight: 600;
+  color: var(--color-accent);
+  font-size: 1rem;
+  margin-top: var(--space-4);
+}
+
+.sidebar-item:first-child .sidebar-link--category {
+  margin-top: 0;
+}
+
+/* Depth-based indentation */
+.sidebar-link--depth-1 {
+  padding-left: var(--space-4);
+}
+
+.sidebar-link--depth-2 {
+  padding-left: var(--space-8);
+}
+
+/* Active states */
+.sidebar-link--active {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.sidebar-link--parent-active {
+  color: var(--color-accent);
+}
+
+/* Top-level items without children */
+.sidebar-link--depth-0:not(.sidebar-link--category) {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.sidebar-link--depth-0:not(.sidebar-link--category):hover {
+  color: var(--color-text-primary);
+}
+
+.sidebar-link--depth-0:not(.sidebar-link--category).sidebar-link--active {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
