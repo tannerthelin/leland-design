@@ -58,6 +58,30 @@ export const colorPairings: ColorPairing[] = [
   { surfaces: ['Slate', 'White'], accent: 'Lavender', accentHex: '#9685A8' },
 ];
 
+/**
+ * Relative usage of each color across the brand — the basis for the balance
+ * strip. White dominates, yellow and blue are splashes, everything else is
+ * used sparingly. Weights are proportions (they sum to 100).
+ */
+export interface UsageWeight {
+  name: string;
+  key: string;
+  hex: string;
+  weight: number;
+}
+
+export const colorUsage: UsageWeight[] = [
+  { name: 'White', key: 'white', hex: '#FFFFFF', weight: 60 },
+  { name: 'Yellow', key: 'yellow', hex: '#F5C84B', weight: 12 },
+  { name: 'Blue', key: 'blue', hex: '#7BA4E0', weight: 12 },
+  { name: 'Cream', key: 'cream', hex: '#F2EBDD', weight: 7 },
+  { name: 'Tan', key: 'tan', hex: '#E5C9A8', weight: 4 },
+  { name: 'Slate', key: 'slate', hex: '#8B9CA6', weight: 3 },
+  { name: 'Rust', key: 'rust', hex: '#B85A2B', weight: 1 },
+  { name: 'Forest', key: 'forest', hex: '#1F5340', weight: 0.7 },
+  { name: 'Lavender', key: 'lavender', hex: '#9685A8', weight: 0.3 },
+];
+
 /** Type scale. */
 export interface TypeToken {
   name: string;

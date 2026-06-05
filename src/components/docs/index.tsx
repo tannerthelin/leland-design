@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { ColorToken, ColorPairing } from '../../data/tokens';
+import type { ColorToken, ColorPairing, UsageWeight } from '../../data/tokens';
 import './docs.css';
 
 /* ==========================================================================
@@ -115,6 +115,54 @@ export function ColorSquare({
         <span className="color-square-hex">{color.hex.toUpperCase()}</span>
         {hero || showUse ? <span className="color-square-use">{color.use}</span> : null}
       </div>
+    </div>
+  );
+}
+
+/**
+ * A horizontal strip showing how much of each color we use relative to the
+ * others, with a legend. Segment widths are proportional to each weight.
+ */
+export function UsageStrip({ items }: { items: UsageWeight[] }) {
+  const total = items.reduce((sum, i) => sum + i.weight, 0);
+  const pctOf = (w: number) => (w / total) * 100;
+
+  return (
+    <div className="usage">
+      <div className="usage-bar">
+        {items.map((i) => {
+          const pct = pctOf(i.weight);
+          const light = isLight(i.hex);
+          return (
+            <div
+              key={i.key}
+              className={`usage-seg ${light ? 'usage-seg--light' : ''}`}
+              style={{ width: `${pct}%`, backgroundColor: i.hex, color: light ? '#1A1A1A' : '#FFFFFF' }}
+              title={`${i.name} · ${pct < 1 ? '<1' : Math.round(pct)}%`}
+            >
+              {pct >= 8 ? <span className="usage-seg-label">{i.name}</span> : null}
+            </div>
+          );
+        })}
+      </div>
+      <ul className="usage-legend">
+        {items.map((i) => {
+          const pct = pctOf(i.weight);
+          return (
+            <li key={i.key} className="usage-legend-item">
+              <span
+                className="usage-legend-dot"
+                style={{
+                  backgroundColor: i.hex,
+                  boxShadow: isLight(i.hex) ? 'inset 0 0 0 1px var(--color-border)' : 'none',
+                }}
+              />
+              <span className="usage-legend-name">{i.name}</span>
+              <span className="usage-legend-pct">{pct < 1 ? '<1%' : `${Math.round(pct)}%`}</span>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

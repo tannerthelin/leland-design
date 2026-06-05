@@ -5,6 +5,7 @@ import {
   PairingRow,
   TokenTable,
   Token,
+  UsageStrip,
   contrastRatio,
   isLight,
 } from '../../components/docs';
@@ -14,6 +15,7 @@ import {
   secondaryColors,
   inkColors,
   colorPairings,
+  colorUsage,
 } from '../../data/tokens';
 import './foundations.css';
 
@@ -54,6 +56,16 @@ export default function Color() {
         rest of the palette keeps things calm and legible. The guidance below covers what each color
         is for and how to combine them.
       </p>
+
+      <div className="usage-block">
+        <h3 className="doc-section-title doc-section-title--h3">Palette balance</h3>
+        <p className="doc-prose">
+          White does most of the work — it's the canvas the brand lives on. Yellow and blue come in
+          as splashes that draw the eye, and the remaining colors appear sparingly, as accents
+          rather than fields. This balance keeps Leland feeling open and uncluttered.
+        </p>
+        <UsageStrip items={colorUsage} />
+      </div>
 
       <DocSection
         id="core-colors"
