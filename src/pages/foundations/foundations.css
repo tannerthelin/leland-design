@@ -2,6 +2,20 @@
    Foundations pages — page-specific demos
    ========================================================================== */
 
+/* Wider breathing room between the colour page's sections. */
+.page-body--spacious {
+  gap: var(--space-16);
+}
+
+/* Opening philosophy paragraph. */
+.doc-lead {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  max-width: 680px;
+}
+
 .foundations-pairing-list {
   display: flex;
   flex-direction: column;

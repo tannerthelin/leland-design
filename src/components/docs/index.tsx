@@ -88,6 +88,37 @@ export function SwatchGrid({ colors }: { colors: ColorToken[] }) {
   );
 }
 
+/**
+ * A square colour tile with its metadata set inside the swatch itself.
+ * `hero` enlarges the type and shows the usage line; `size` controls the
+ * grid cell the tile fills.
+ */
+export function ColorSquare({
+  color,
+  hero = false,
+  showUse = false,
+}: {
+  color: ColorToken;
+  hero?: boolean;
+  showUse?: boolean;
+}) {
+  const light = isLight(color.hex);
+  return (
+    <div
+      className={`color-square ${hero ? 'color-square--hero' : ''} ${
+        light ? 'color-square--light' : ''
+      }`}
+      style={{ backgroundColor: color.hex, color: light ? '#1A1A1A' : '#FFFFFF' }}
+    >
+      <span className="color-square-name">{color.name}</span>
+      <div className="color-square-foot">
+        <span className="color-square-hex">{color.hex.toUpperCase()}</span>
+        {hero || showUse ? <span className="color-square-use">{color.use}</span> : null}
+      </div>
+    </div>
+  );
+}
+
 /** A surface-pair + accent specimen (the official palette "stripes"). */
 export function PairingRow({
   pairing,

@@ -1,7 +1,7 @@
 import PageContent from '../../components/PageContent';
 import {
   DocSection,
-  SwatchGrid,
+  ColorSquare,
   PairingRow,
   TokenTable,
   Token,
@@ -19,14 +19,17 @@ import './foundations.css';
 
 const ALL = [...primaryColors, ...secondaryColors];
 const colorFor = (name: string) => ALL.find((c) => c.name === name)?.hex ?? '#000000';
+const byKey = (key: string) => primaryColors.find((c) => c.key === key)!;
 
 const INK = '#1A1A1A';
 const WHITE = '#FFFFFF';
 
-/** Surfaces shown in the "type and color" specimens. */
+/** Yellow and blue lead the brand; the rest are surfaces. */
+const heroColors = [byKey('yellow'), byKey('blue')];
+const surfaceColors = primaryColors.filter((c) => c.key !== 'yellow' && c.key !== 'blue');
+
 const typeSurfaces = ['Yellow', 'Blue', 'Cream', 'Tan', 'Slate', 'White', 'Forest', 'Rust'];
 
-/** Sections rendered on this page, in order — also the sidebar anchors. */
 const SECTION_IDS = [
   'core-colors',
   'secondary-colors',
@@ -43,43 +46,79 @@ export default function Color() {
     <PageContent
       title="Color"
       description="Leland's 2026 palette is warm and editorial — built around a gold yellow and an open sky blue, grounded by cream and tan surfaces. Green from the legacy product brand is retired."
+      bodyClassName="page-body--spacious"
     >
+      <p className="doc-lead">
+        Color is one of the most recognizable parts of the brand, so we use it with intent. Warm
+        tones make Leland feel human and optimistic; yellow and blue do the heavy lifting while the
+        rest of the palette keeps things calm and legible. The guidance below covers what each color
+        is for and how to combine them.
+      </p>
+
       <DocSection
         id="core-colors"
         title="Core colors"
-        intro="Six colors carry the brand. Each one is a valid backdrop for the Leland L mark."
+        intro="Six colors carry the brand. Yellow and blue lead — these are the colors people should associate with Leland — while cream, tan, slate, and white are the surfaces everything else sits on. Every color is a valid backdrop for the L mark."
       >
-        <SwatchGrid colors={primaryColors} />
-        <h3 className="doc-section-title doc-section-title--h3">Ink</h3>
-        <p className="doc-prose">
-          Type sits on warm light surfaces. Reserve pure black for the logo and the heaviest
-          type; most copy uses the softer text scale.
-        </p>
-        <SwatchGrid colors={inkColors} />
+        <div className="color-grid color-grid--hero">
+          {heroColors.map((c) => (
+            <ColorSquare key={c.key} color={c} hero />
+          ))}
+        </div>
+
+        <DocSection level={3} title="Surfaces">
+          <p className="doc-prose">
+            Reach for these as backgrounds and large fields. Cream is the default surface; tan,
+            slate, and white provide quiet contrast without competing with the lead colors.
+          </p>
+          <div className="color-grid color-grid--surfaces">
+            {surfaceColors.map((c) => (
+              <ColorSquare key={c.key} color={c} showUse />
+            ))}
+          </div>
+        </DocSection>
+
+        <DocSection level={3} title="Ink">
+          <p className="doc-prose">
+            Type sits on warm, light surfaces. Reserve pure black for the logo and the heaviest
+            type; most copy uses the softer text scale for a gentler feel.
+          </p>
+          <div className="color-grid color-grid--small">
+            {inkColors.map((c) => (
+              <ColorSquare key={c.key} color={c} />
+            ))}
+          </div>
+        </DocSection>
       </DocSection>
 
       <DocSection
         id="secondary-colors"
         title="Secondary colors"
-        intro="Rust, forest, and lavender add depth and contrast. Use them sparingly — never as a primary surface."
+        intro="Rust, forest, and lavender add depth and contrast. Use them in small doses — an underline, an icon, a single detail — never as a primary surface. Each one is tuned to a specific pairing."
       >
-        <SwatchGrid colors={secondaryColors} />
-        <h3 className="doc-section-title doc-section-title--h3">Pairings</h3>
-        <p className="doc-prose">
-          The palette ships as confirmed stripes: two surfaces and the accent that sits between
-          them. Stick to these combinations.
-        </p>
-        <div className="foundations-pairing-list">
-          {colorPairings.map((p) => (
-            <PairingRow key={p.accent} pairing={p} colorFor={colorFor} />
+        <div className="color-grid color-grid--surfaces">
+          {secondaryColors.map((c) => (
+            <ColorSquare key={c.key} color={c} showUse />
           ))}
         </div>
+
+        <DocSection level={3} title="Pairings">
+          <p className="doc-prose">
+            The palette ships as confirmed stripes: two surfaces and the accent that sits between
+            them. Sticking to these combinations keeps everything feeling intentional.
+          </p>
+          <div className="foundations-pairing-list">
+            {colorPairings.map((p) => (
+              <PairingRow key={p.accent} pairing={p} colorFor={colorFor} />
+            ))}
+          </div>
+        </DocSection>
       </DocSection>
 
       <DocSection
         id="type-and-color"
         title="Type and color"
-        intro="Choose the text color with the most contrast against its surface: ink on the warm, light colors; white on slate and the darker accents."
+        intro="Legibility comes first. Choose the text color with the most contrast against its surface: ink on the warm, light colors; white on slate and the darker accents."
       >
         <div className="foundations-type-color-grid">
           {typeSurfaces.map((name) => {
@@ -131,25 +170,23 @@ export default function Color() {
         >
           <TokenTable
             columns={['Surface', 'Ink text', 'White text', 'Use']}
-            rows={primaryColors
-              .concat(secondaryColors)
-              .map((c) => {
-                const inkRatio = contrastRatio(INK, c.hex);
-                const whiteRatio = contrastRatio(WHITE, c.hex);
-                const fmt = (r: number) => `${r.toFixed(1)}:1`;
-                const badge = (r: number) =>
-                  r >= 4.5 ? (
-                    <span className="foundations-aa foundations-aa--pass">{fmt(r)} ✓</span>
-                  ) : (
-                    <span className="foundations-aa foundations-aa--fail">{fmt(r)} ✕</span>
-                  );
-                return [
-                  c.name,
-                  badge(inkRatio),
-                  badge(whiteRatio),
-                  inkRatio >= whiteRatio ? 'Ink text' : 'White text',
-                ];
-              })}
+            rows={ALL.map((c) => {
+              const inkRatio = contrastRatio(INK, c.hex);
+              const whiteRatio = contrastRatio(WHITE, c.hex);
+              const fmt = (r: number) => `${r.toFixed(1)}:1`;
+              const badge = (r: number) =>
+                r >= 4.5 ? (
+                  <span className="foundations-aa foundations-aa--pass">{fmt(r)} ✓</span>
+                ) : (
+                  <span className="foundations-aa foundations-aa--fail">{fmt(r)} ✕</span>
+                );
+              return [
+                c.name,
+                badge(inkRatio),
+                badge(whiteRatio),
+                inkRatio >= whiteRatio ? 'Ink text' : 'White text',
+              ];
+            })}
           />
         </DocSection>
       </DocSection>
