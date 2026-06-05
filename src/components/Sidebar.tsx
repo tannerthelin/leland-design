@@ -1,102 +1,69 @@
-import { NavLink, Link, useLocation } from 'react-router-dom';
-import type { MouseEvent } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import type { NavItem } from '../data/navigation';
 import { sidebarNav } from '../data/navigation';
-import { useActiveSection } from './ActiveSectionContext';
+import { useActiveSectionContext } from '../hooks/useActiveSectionContext';
 import logo from '../assets/L-Design-Logo.svg';
 import './Sidebar.css';
 
-const slugOf = (path: string) => path.split('/').filter(Boolean).pop() ?? '';
-
-/**
- * A nested nav item that points at an in-page section. Clicking it smooth-scrolls
- * to the section when we're already on the page; otherwise it follows the link
- * and the page scrolls itself from the URL hash.
- */
-function AnchorItem({
-  item,
-  depth,
-  pagePath,
-}: {
-  item: NavItem;
-  depth: number;
-  pagePath: string;
-}) {
-  const { activeId, setActiveId } = useActiveSection();
-  const slug = slugOf(item.path);
-  const isActive = activeId === slug;
-
-  const handleClick = (e: MouseEvent) => {
-    const el = document.getElementById(slug);
-    if (el) {
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.replaceState(null, '', `#${slug}`);
-      setActiveId(slug);
-    }
-  };
-
-  return (
-    <li className="sidebar-item">
-      <Link
-        to={`${pagePath}#${slug}`}
-        onClick={handleClick}
-        className={`sidebar-link sidebar-link--depth-${depth} ${
-          isActive ? 'sidebar-link--section-active' : ''
-        }`}
-      >
-        {item.label}
-      </Link>
-      {item.children && item.children.length > 0 ? (
-        <ul className="sidebar-children">
-          {item.children.map((child) => (
-            <AnchorItem key={child.path} item={child} depth={depth + 1} pagePath={pagePath} />
-          ))}
-        </ul>
-      ) : null}
-    </li>
-  );
-}
-
-/** A top-level item in the section sidebar (a page, possibly with section anchors). */
-function SidebarItem({ item }: { item: NavItem }) {
+function SidebarItem({ item, depth = 0 }: { item: NavItem; depth?: number }) {
   const location = useLocation();
-  const hasChildren = !!item.children && item.children.length > 0;
-  const isOnPage =
-    location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+  const { activeSection } = useActiveSectionContext();
 
-  if (!hasChildren) {
-    return (
-      <li className="sidebar-item">
-        <NavLink
-          to={item.path}
-          className={({ isActive }) =>
-            `sidebar-link sidebar-link--depth-0 ${isActive ? 'sidebar-link--active' : ''}`
-          }
-        >
-          {item.label}
-        </NavLink>
-      </li>
-    );
+  const hasAnchor = !!item.anchor;
+  const hasChildren = item.children && item.children.length > 0;
+  const hasAnchorChildren = hasChildren && item.children!.some((c) => c.anchor);
+
+  const isActive = hasAnchor
+    ? activeSection === item.anchor
+    : location.pathname === item.path;
+
+  const isParentActive = hasAnchorChildren
+    ? location.pathname === item.path
+    : item.children?.some(
+        (child) =>
+          location.pathname === child.path ||
+          child.children?.some((grandchild) => location.pathname === grandchild.path)
+      ) ?? false;
+
+  const isExpanded = isActive || isParentActive;
+
+  function handleAnchorClick(e: React.MouseEvent, anchor: string) {
+    e.preventDefault();
+    const el = document.getElementById(anchor);
+    el?.scrollIntoView({ behavior: 'smooth' });
   }
 
   return (
     <li className="sidebar-item">
-      <NavLink
-        to={item.path}
-        className={`sidebar-link sidebar-link--depth-0 sidebar-link--category ${
-          isOnPage ? 'sidebar-link--category-active' : ''
-        }`}
-      >
-        {item.label}
-      </NavLink>
-      {isOnPage ? (
+      {hasAnchor ? (
+        <a
+          href={`#${item.anchor}`}
+          onClick={(e) => handleAnchorClick(e, item.anchor!)}
+          className={`sidebar-link sidebar-link--depth-${depth} ${
+            isActive ? 'sidebar-link--active' : ''
+          }`}
+        >
+          {item.label}
+        </a>
+      ) : (
+        <NavLink
+          to={item.path}
+          className={`sidebar-link sidebar-link--depth-${depth} ${
+            isActive ? 'sidebar-link--active' : ''
+          } ${isParentActive ? 'sidebar-link--parent-active' : ''} ${
+            hasChildren && !hasAnchorChildren && depth === 0 ? 'sidebar-link--category' : ''
+          }`}
+        >
+          {item.label}
+        </NavLink>
+      )}
+      {hasChildren && isExpanded && (
         <ul className="sidebar-children">
           {item.children!.map((child) => (
-            <AnchorItem key={child.path} item={child} depth={1} pagePath={item.path} />
+            <SidebarItem key={child.anchor ?? child.path} item={child} depth={depth + 1} />
           ))}
         </ul>
-      ) : null}
+      )}
     </li>
   );
 }
@@ -104,8 +71,9 @@ function SidebarItem({ item }: { item: NavItem }) {
 export default function Sidebar() {
   const location = useLocation();
 
+  // Find which top-level section we're in
   const sectionKey = Object.keys(sidebarNav).find((key) =>
-    location.pathname.startsWith(key),
+    location.pathname.startsWith(key)
   );
   const sectionItems = sectionKey ? sidebarNav[sectionKey] : [];
 
@@ -115,7 +83,7 @@ export default function Sidebar() {
         <img src={logo} alt="Leland Design" />
       </NavLink>
 
-      {sectionItems.length > 0 ? (
+      {sectionItems.length > 0 && (
         <nav className="sidebar-nav">
           <ul className="sidebar-list">
             {sectionItems.map((item) => (
@@ -123,7 +91,7 @@ export default function Sidebar() {
             ))}
           </ul>
         </nav>
-      ) : null}
+      )}
     </aside>
   );
 }

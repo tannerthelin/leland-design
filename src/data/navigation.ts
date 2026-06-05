@@ -1,6 +1,8 @@
 export interface NavItem {
   label: string;
   path: string;
+  thumbnail?: string;
+  anchor?: string;
   children?: NavItem[];
 }
 
@@ -17,6 +19,8 @@ export const topNav: TopNavItem[] = [
   { label: 'Resources', path: '/resources' },
 ];
 
+import logoThumbnail from '../assets/thumbnails/Logo-Thumbnail.png';
+
 export const sidebarNav: Record<string, NavItem[]> = {
   '/design-at-leland': [
     { label: 'Overview', path: '/design-at-leland/overview' },
@@ -30,15 +34,16 @@ export const sidebarNav: Record<string, NavItem[]> = {
       label: 'Color',
       path: '/foundations/color',
       children: [
-        { label: 'Core colors', path: '/foundations/color/core-colors' },
-        { label: 'Secondary colors', path: '/foundations/color/secondary-colors' },
-        { label: 'Type and color', path: '/foundations/color/type-and-color' },
+        { label: 'Core colors', path: '/foundations/color', anchor: 'core-colors' },
+        { label: 'Secondary colors', path: '/foundations/color', anchor: 'secondary-colors' },
+        { label: 'Type and color', path: '/foundations/color', anchor: 'type-and-color' },
         {
           label: 'Product colors',
-          path: '/foundations/color/product-colors',
+          path: '/foundations/color',
+          anchor: 'product-colors',
           children: [
-            { label: 'Theming', path: '/foundations/color/product-colors/theming' },
-            { label: 'Color accessibility', path: '/foundations/color/product-colors/color-accessibility' },
+            { label: 'Theming', path: '/foundations/color', anchor: 'theming' },
+            { label: 'Color accessibility', path: '/foundations/color', anchor: 'color-accessibility' },
           ],
         },
       ],
@@ -90,6 +95,16 @@ export const sidebarNav: Record<string, NavItem[]> = {
   ],
   '/resources': [
     { label: 'Getting started', path: '/resources/getting-started' },
+    {
+      label: 'Logo',
+      path: '/resources/logo',
+      thumbnail: logoThumbnail,
+      children: [
+        { label: 'Full logo', path: '/resources/logo', anchor: 'full-logo' },
+        { label: 'Icon', path: '/resources/logo', anchor: 'icon' },
+        { label: 'Usage guidelines', path: '/resources/logo', anchor: 'usage-guidelines' },
+      ],
+    },
     { label: 'Design tokens', path: '/resources/design-tokens' },
     { label: 'Figma libraries', path: '/resources/figma-libraries' },
     { label: 'Contributing', path: '/resources/contributing' },

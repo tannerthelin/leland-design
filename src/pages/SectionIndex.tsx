@@ -3,12 +3,17 @@ import { sidebarNav, topNav } from '../data/navigation';
 import type { NavItem } from '../data/navigation';
 import './SectionIndex.css';
 
-/** Collect all leaf-level pages from the nav tree. */
+/** Collect all leaf-level pages from the nav tree.
+ *  Items whose children are anchor-only (same-page sections) are treated as leaves. */
 function getLeafItems(items: NavItem[]): NavItem[] {
   const leaves: NavItem[] = [];
   for (const item of items) {
-    if (item.children && item.children.length > 0) {
-      leaves.push(...getLeafItems(item.children));
+    const hasRouteChildren =
+      item.children &&
+      item.children.length > 0 &&
+      item.children.some((child) => !child.anchor);
+    if (hasRouteChildren) {
+      leaves.push(...getLeafItems(item.children!));
     } else {
       leaves.push(item);
     }
@@ -35,7 +40,11 @@ export default function SectionIndex() {
         <div className="section-index-grid">
           {leafItems.map((item) => (
             <Link key={item.path} to={item.path} className="section-index-card">
-              <div className="section-index-card-thumbnail" />
+              <div className="section-index-card-thumbnail">
+                {item.thumbnail && (
+                  <img src={item.thumbnail} alt={item.label} className="section-index-card-thumbnail-img" />
+                )}
+              </div>
               <span className="section-index-card-label">{item.label}</span>
             </Link>
           ))}

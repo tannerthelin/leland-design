@@ -1,21 +1,22 @@
 import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import ContentHeader from './components/ContentHeader';
-import { ActiveSectionProvider } from './components/ActiveSectionContext';
 import Home from './pages/Home';
 import SectionIndex from './pages/SectionIndex';
 import GenericPage from './pages/GenericPage';
+import LogoPage from './pages/LogoPage';
 import Logo from './pages/foundations/Logo';
 import Color from './pages/foundations/Color';
 import Typography from './pages/foundations/Typography';
 import Spacing from './pages/foundations/Spacing';
 import Radius from './pages/foundations/Radius';
 import Shadows from './pages/foundations/Shadows';
+import { ActiveSectionProvider } from './hooks/useActiveSectionContext';
 import './App.css';
 
 /**
- * The color sub-pages are now sections of a single /foundations/color page.
- * Old child URLs (and the section-index cards) redirect to the matching anchor.
+ * The color sub-pages are sections of a single /foundations/color page.
+ * Old child URLs (and any stale links) redirect to the matching anchor.
  */
 function ColorSectionRedirect() {
   const rest = useParams()['*'] ?? '';
@@ -48,6 +49,7 @@ export default function App() {
             <Route path="/patterns" element={<SectionIndex />} />
             <Route path="/patterns/*" element={<GenericPage />} />
             <Route path="/resources" element={<SectionIndex />} />
+            <Route path="/resources/logo" element={<LogoPage />} />
             <Route path="/resources/*" element={<GenericPage />} />
           </Routes>
         </div>

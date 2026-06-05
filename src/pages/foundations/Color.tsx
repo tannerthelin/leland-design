@@ -9,7 +9,9 @@ import {
   contrastRatio,
   isLight,
 } from '../../components/docs';
-import { useSectionSpy } from '../../components/useSectionSpy';
+import { useEffect } from 'react';
+import { useScrollSpy } from '../../hooks/useScrollSpy';
+import { useActiveSectionContext } from '../../hooks/useActiveSectionContext';
 import {
   primaryColors,
   secondaryColors,
@@ -42,7 +44,14 @@ const SECTION_IDS = [
 ];
 
 export default function Color() {
-  useSectionSpy(SECTION_IDS);
+  // Drive the sidebar's active-section highlight from scroll position
+  // (main's shared scroll-spy + active-section context).
+  const activeId = useScrollSpy(SECTION_IDS);
+  const { setActiveSection } = useActiveSectionContext();
+  useEffect(() => {
+    setActiveSection(activeId);
+    return () => setActiveSection(null);
+  }, [activeId, setActiveSection]);
 
   return (
     <PageContent
