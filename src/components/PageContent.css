@@ -24,10 +24,19 @@
 }
 
 .page-description {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1.6;
   color: var(--color-text-secondary);
   max-width: 560px;
+}
+
+.page-hero {
+  margin-bottom: var(--space-12);
+}
+
+.page-hero-img {
+  width: 100%;
+  display: block;
 }
 
 .page-body {

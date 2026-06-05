@@ -9,6 +9,7 @@ import iconDarkSvg from '../assets/Logos/icon/svg/Icon-Dark.svg';
 import iconLightSvg from '../assets/Logos/icon/svg/Icon-Light.svg';
 import iconDarkPng from '../assets/Logos/icon/png/Icon-Dark.png';
 import iconLightPng from '../assets/Logos/icon/png/Icon-Light.png';
+import logoHero from '../assets/hero-images/Logo-Hero.png';
 
 interface LogoAsset {
   label: string;
@@ -91,6 +92,7 @@ export default function LogoPage() {
     <PageContent
       title="Logo"
       description="Download the Leland logo in various formats and color variants. Use SVG for digital and print applications, and PNG when a raster format is required."
+      heroImage={logoHero}
     >
       <section className="logo-section">
         <h2 className="logo-section-title">Full logo</h2>
