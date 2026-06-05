@@ -2,6 +2,7 @@ export interface NavItem {
   label: string;
   path: string;
   thumbnail?: string;
+  anchor?: string;
   children?: NavItem[];
 }
 
@@ -92,7 +93,16 @@ export const sidebarNav: Record<string, NavItem[]> = {
   ],
   '/resources': [
     { label: 'Getting started', path: '/resources/getting-started' },
-    { label: 'Logo', path: '/resources/logo', thumbnail: logoThumbnail },
+    {
+      label: 'Logo',
+      path: '/resources/logo',
+      thumbnail: logoThumbnail,
+      children: [
+        { label: 'Full logo', path: '/resources/logo', anchor: 'full-logo' },
+        { label: 'Icon', path: '/resources/logo', anchor: 'icon' },
+        { label: 'Usage guidelines', path: '/resources/logo', anchor: 'usage-guidelines' },
+      ],
+    },
     { label: 'Design tokens', path: '/resources/design-tokens' },
     { label: 'Figma libraries', path: '/resources/figma-libraries' },
     { label: 'Contributing', path: '/resources/contributing' },
