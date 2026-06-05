@@ -25,6 +25,7 @@ export const sidebarNav: Record<string, NavItem[]> = {
     { label: 'Team', path: '/design-at-leland/team' },
   ],
   '/foundations': [
+    { label: 'Logo', path: '/foundations/logo' },
     {
       label: 'Color',
       path: '/foundations/color',

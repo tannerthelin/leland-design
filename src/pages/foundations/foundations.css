@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Foundations pages — page-specific demos
+   ========================================================================== */
+
+.foundations-pairing-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.foundations-note {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* --- Typography ------------------------------------------------------------ */
+
+.foundations-type-specimen {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  padding: var(--space-8);
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  color: var(--color-text-primary);
+}
+
+.foundations-type-specimen-aa {
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.foundations-type-specimen-set {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  max-width: 480px;
+}
+
+.foundations-weight-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.foundations-weight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.foundations-weight-sample {
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-text-primary);
+}
+
+.foundations-weight-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+
+.foundations-scale {
+  display: flex;
+  flex-direction: column;
+}
+
+.foundations-scale-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.foundations-scale-row:last-child {
+  border-bottom: none;
+}
+
+.foundations-scale-sample {
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.foundations-scale-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --- Radius ---------------------------------------------------------------- */
+
+.foundations-radius-row,
+.foundations-shadow-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.foundations-radius {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.foundations-radius-demo {
+  width: 120px;
+  height: 120px;
+  background-color: var(--color-accent-light);
+  border: 1px solid var(--color-border);
+}
+
+.foundations-radius-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.foundations-radius-value {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* --- Spacing --------------------------------------------------------------- */
+
+.foundations-spacing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.foundations-spacing-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.foundations-spacing-label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.foundations-spacing-bar {
+  height: 16px;
+  background-color: var(--color-accent-light);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.foundations-spacing-value {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
+}
+
+/* --- Shadows --------------------------------------------------------------- */
+
+.foundations-shadow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.foundations-shadow-demo {
+  width: 160px;
+  height: 120px;
+  background-color: var(--color-bg);
+  border-radius: 12px;
+}
+
+.foundations-shadow-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* --- Logo ------------------------------------------------------------------ */
+
+.foundations-logo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+}
+
+.foundations-logo-img {
+  height: 48px;
+  width: auto;
+}
+
+.foundations-logo-clearspace {
+  display: inline-flex;
+  padding: var(--space-12);
+  background-color: var(--color-bg-subtle);
+  border: 1px dashed var(--color-border);
+  border-radius: 12px;
+}
+
+.foundations-logo-clearspace-inner {
+  display: inline-flex;
+  padding: var(--space-8);
+  outline: 1px dashed var(--color-accent);
+  outline-offset: 0;
+}
+
+.foundations-logo-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.foundations-logo-color-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 140px;
+  padding: var(--space-5);
+  border-radius: 12px;
+  justify-content: space-between;
+}
+
+.foundations-logo-color-mark {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.foundations-logo-color-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- Don'ts ---------------------------------------------------------------- */
+
+.foundations-dont-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.foundations-dont-list li {
+  position: relative;
+  padding-left: var(--space-6);
+  color: var(--color-text-secondary);
+  max-width: 640px;
+}
+
+.foundations-dont-list li::before {
+  content: '×';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 600;
+}

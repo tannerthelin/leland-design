@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Documentation primitives
+   ========================================================================== */
+
+.doc-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.doc-section-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.doc-section-intro {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 640px;
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.doc-prose {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 640px;
+}
+
+/* --- Swatches -------------------------------------------------------------- */
+
+.doc-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-5);
+}
+
+.doc-swatch {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.doc-swatch-chip {
+  display: flex;
+  align-items: flex-end;
+  height: 120px;
+  padding: var(--space-4);
+}
+
+.doc-swatch-chip--light {
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.doc-swatch-hex {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.doc-swatch-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+}
+
+.doc-swatch-name {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.doc-swatch-use {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.doc-swatch-tag {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+/* --- Pairings -------------------------------------------------------------- */
+
+.doc-pairing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.doc-pairing-surfaces {
+  display: flex;
+  height: 96px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.doc-pairing-surface {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.doc-pairing-accent {
+  width: 56px;
+  flex-shrink: 0;
+}
+
+.doc-pairing-label {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+
+.doc-pairing-label strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* --- Table ----------------------------------------------------------------- */
+
+.doc-table-wrap {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.doc-table th {
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.doc-table td {
+  padding: var(--space-4);
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border-subtle);
+  vertical-align: middle;
+}
+
+.doc-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- Inline token ---------------------------------------------------------- */
+
+.doc-token {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 6px;
+  padding: 2px 6px;
+  color: var(--color-text-primary);
+}
