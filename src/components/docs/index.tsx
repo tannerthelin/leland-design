@@ -43,13 +43,19 @@ interface DocSectionProps {
   children: ReactNode;
 }
 
-/** A titled section within a page, anchorable and with consistent rhythm. */
+/**
+ * A titled section within a page, anchorable and with consistent rhythm.
+ * Header follows the docs format: title on the left, description on the
+ * right (stacks on narrow screens). Sub-sections (level 3) are rule-separated.
+ */
 export function DocSection({ title, id, level = 2, intro, children }: DocSectionProps) {
   const Heading = level === 3 ? 'h3' : 'h2';
   return (
     <section id={id} className={`doc-section doc-section--h${level}`}>
-      <Heading className={`doc-section-title doc-section-title--h${level}`}>{title}</Heading>
-      {intro ? <p className="doc-section-intro">{intro}</p> : null}
+      <div className={`doc-section-header ${intro ? 'doc-section-header--split' : ''}`}>
+        <Heading className={`doc-section-title doc-section-title--h${level}`}>{title}</Heading>
+        {intro ? <p className="doc-section-intro">{intro}</p> : null}
+      </div>
       {children}
     </section>
   );

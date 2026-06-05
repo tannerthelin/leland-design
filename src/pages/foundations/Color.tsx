@@ -87,11 +87,11 @@ export default function Color() {
           ))}
         </div>
 
-        <DocSection level={3} title="Surfaces">
-          <p className="doc-prose">
-            Reach for these as backgrounds and large fields. Cream is the default surface; tan,
-            slate, and white provide quiet contrast without competing with the lead colors.
-          </p>
+        <DocSection
+          level={3}
+          title="Surfaces"
+          intro="Reach for these as backgrounds and large fields. Cream is the default surface; tan, slate, and white provide quiet contrast without competing with the lead colors."
+        >
           <div className="color-grid color-grid--surfaces">
             {surfaceColors.map((c) => (
               <ColorSquare key={c.key} color={c} showUse />
@@ -99,11 +99,11 @@ export default function Color() {
           </div>
         </DocSection>
 
-        <DocSection level={3} title="Ink">
-          <p className="doc-prose">
-            Type sits on warm, light surfaces. Reserve pure black for the logo and the heaviest
-            type; most copy uses the softer text scale for a gentler feel.
-          </p>
+        <DocSection
+          level={3}
+          title="Ink"
+          intro="Type sits on warm, light surfaces. Reserve pure black for the logo and the heaviest type; most copy uses the softer text scale for a gentler feel."
+        >
           <div className="color-grid color-grid--small">
             {inkColors.map((c) => (
               <ColorSquare key={c.key} color={c} />
@@ -123,11 +123,11 @@ export default function Color() {
           ))}
         </div>
 
-        <DocSection level={3} title="Pairings">
-          <p className="doc-prose">
-            The palette ships as confirmed stripes: two surfaces and the accent that sits between
-            them. Sticking to these combinations keeps everything feeling intentional.
-          </p>
+        <DocSection
+          level={3}
+          title="Pairings"
+          intro="The palette ships as confirmed stripes: two surfaces and the accent that sits between them. Sticking to these combinations keeps everything feeling intentional."
+        >
           <div className="foundations-pairing-list">
             {colorPairings.map((p) => (
               <PairingRow key={p.accent} pairing={p} colorFor={colorFor} />

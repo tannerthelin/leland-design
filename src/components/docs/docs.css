@@ -5,35 +5,66 @@
 .doc-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-6);
   scroll-margin-top: var(--space-8);
+}
+
+/* Two-column header: title left, description right (docs format). */
+.doc-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+}
+
+.doc-section-header--split .doc-section-title,
+.doc-section-header--split .doc-section-intro {
+  width: 50%;
 }
 
 .doc-section-title {
   font-family: var(--font-heading);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-text-primary);
 }
 
 .doc-section-title--h2 {
-  font-size: 1.75rem;
+  font-size: 2.25rem;
 }
 
 .doc-section-title--h3 {
-  font-size: 1.25rem;
-}
-
-/* Nested sub-sections sit slightly tighter under their parent. */
-.doc-section--h3 {
-  gap: var(--space-4);
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 500;
 }
 
 .doc-section-intro {
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   line-height: 1.6;
   color: var(--color-text-secondary);
-  max-width: 640px;
-  margin-top: calc(-1 * var(--space-2));
+}
+
+/* Sub-sections (level 3) are separated by a rule with generous padding. */
+.doc-section--h3 {
+  gap: var(--space-5);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.doc-section--h3 .doc-section-intro {
+  font-size: 1.0625rem;
+  color: #767676;
+}
+
+@media (max-width: 720px) {
+  .doc-section-header {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .doc-section-header--split .doc-section-title,
+  .doc-section-header--split .doc-section-intro {
+    width: 100%;
+  }
 }
 
 .doc-prose {
