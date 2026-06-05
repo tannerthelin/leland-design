@@ -1,0 +1,129 @@
+/* Logo page sections */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.logo-section-title {
+  font-family: var(--font-body);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.logo-section-description {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 480px;
+}
+
+/* Logo grid */
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+}
+
+/* Logo card */
+.logo-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: border-color var(--transition-base);
+}
+
+.logo-card:hover {
+  border-color: var(--color-accent);
+}
+
+.logo-card-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-8);
+  background-color: var(--color-surface);
+  min-height: 160px;
+}
+
+.logo-card-preview--dark {
+  background-color: #1a1a1a;
+}
+
+.logo-card-preview img {
+  max-width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+.logo-card-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.logo-card-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.logo-card-downloads {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.logo-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.logo-download-link:hover {
+  background-color: var(--color-accent-light);
+  color: var(--color-accent-hover);
+}
+
+/* Usage guidelines */
+.logo-guidelines {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.logo-guideline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border-radius: 12px;
+}
+
+.logo-guideline-title {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.logo-guideline-text {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}

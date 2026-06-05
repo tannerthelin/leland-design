@@ -4,6 +4,7 @@ import ContentHeader from './components/ContentHeader';
 import Home from './pages/Home';
 import SectionIndex from './pages/SectionIndex';
 import GenericPage from './pages/GenericPage';
+import LogoPage from './pages/LogoPage';
 import './App.css';
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/patterns" element={<SectionIndex />} />
           <Route path="/patterns/*" element={<GenericPage />} />
           <Route path="/resources" element={<SectionIndex />} />
+          <Route path="/resources/logo" element={<LogoPage />} />
           <Route path="/resources/*" element={<GenericPage />} />
         </Routes>
       </div>

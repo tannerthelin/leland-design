@@ -1,6 +1,7 @@
 export interface NavItem {
   label: string;
   path: string;
+  thumbnail?: string;
   children?: NavItem[];
 }
 
@@ -16,6 +17,8 @@ export const topNav: TopNavItem[] = [
   { label: 'Patterns', path: '/patterns' },
   { label: 'Resources', path: '/resources' },
 ];
+
+import logoThumbnail from '../assets/thumbnails/Logo-Thumbnail.png';
 
 export const sidebarNav: Record<string, NavItem[]> = {
   '/design-at-leland': [
@@ -89,6 +92,7 @@ export const sidebarNav: Record<string, NavItem[]> = {
   ],
   '/resources': [
     { label: 'Getting started', path: '/resources/getting-started' },
+    { label: 'Logo', path: '/resources/logo', thumbnail: logoThumbnail },
     { label: 'Design tokens', path: '/resources/design-tokens' },
     { label: 'Figma libraries', path: '/resources/figma-libraries' },
     { label: 'Contributing', path: '/resources/contributing' },

@@ -35,7 +35,11 @@ export default function SectionIndex() {
         <div className="section-index-grid">
           {leafItems.map((item) => (
             <Link key={item.path} to={item.path} className="section-index-card">
-              <div className="section-index-card-thumbnail" />
+              <div className="section-index-card-thumbnail">
+                {item.thumbnail && (
+                  <img src={item.thumbnail} alt={item.label} className="section-index-card-thumbnail-img" />
+                )}
+              </div>
               <span className="section-index-card-label">{item.label}</span>
             </Link>
           ))}
