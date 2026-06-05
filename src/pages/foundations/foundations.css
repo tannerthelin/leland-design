@@ -14,6 +14,53 @@
   font-style: italic;
 }
 
+/* --- Type and color -------------------------------------------------------- */
+
+.foundations-type-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.foundations-type-color-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 150px;
+  padding: var(--space-5);
+  border-radius: 12px;
+  justify-content: space-between;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.foundations-type-color-heading {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.foundations-type-color-body {
+  font-size: 0.9375rem;
+}
+
+/* --- Accessibility badges -------------------------------------------------- */
+
+.foundations-aa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.foundations-aa--pass {
+  color: #1f5340;
+}
+
+.foundations-aa--fail {
+  color: #b85a2b;
+}
+
 /* --- Typography ------------------------------------------------------------ */
 
 .foundations-type-specimen {
@@ -60,7 +107,7 @@
 }
 
 .foundations-weight-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -93,7 +140,7 @@
 }
 
 .foundations-scale-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.75rem;
   color: var(--color-text-secondary);
   white-space: nowrap;
@@ -130,7 +177,7 @@
 }
 
 .foundations-radius-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   color: var(--color-text-secondary);
 }
@@ -150,7 +197,7 @@
 }
 
 .foundations-spacing-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   color: var(--color-text-secondary);
   width: 80px;
@@ -165,7 +212,7 @@
 }
 
 .foundations-spacing-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   color: var(--color-text-primary);
 }
@@ -248,7 +295,7 @@
 }
 
 .foundations-logo-color-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;

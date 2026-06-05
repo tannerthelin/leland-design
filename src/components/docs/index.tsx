@@ -6,28 +6,49 @@ import './docs.css';
    Documentation primitives — shared building blocks for Foundations pages.
    ========================================================================== */
 
-/** Relative luminance → returns true when a color is light enough to need dark text. */
-function isLight(hex: string): boolean {
+function channels(hex: string): [number, number, number] {
   const h = hex.replace('#', '');
-  const r = parseInt(h.slice(0, 2), 16) / 255;
-  const g = parseInt(h.slice(2, 4), 16) / 255;
-  const b = parseInt(h.slice(4, 6), 16) / 255;
+  return [
+    parseInt(h.slice(0, 2), 16) / 255,
+    parseInt(h.slice(2, 4), 16) / 255,
+    parseInt(h.slice(4, 6), 16) / 255,
+  ];
+}
+
+function relativeLuminance(hex: string): number {
   const toLinear = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-  const luminance = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
-  return luminance > 0.5;
+  const [r, g, b] = channels(hex).map(toLinear);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** True when a color is light enough to need dark text on top of it. */
+export function isLight(hex: string): boolean {
+  return relativeLuminance(hex) > 0.5;
+}
+
+/** WCAG contrast ratio between two colors (1–21). */
+export function contrastRatio(a: string, b: string): number {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
 interface DocSectionProps {
   title: string;
+  /** Anchor id — lets the sidebar jump to this section. */
+  id?: string;
+  /** Heading level: 2 for sections, 3 for nested sub-sections. */
+  level?: 2 | 3;
   intro?: ReactNode;
   children: ReactNode;
 }
 
-/** A titled subsection within a page, with consistent rhythm. */
-export function DocSection({ title, intro, children }: DocSectionProps) {
+/** A titled section within a page, anchorable and with consistent rhythm. */
+export function DocSection({ title, id, level = 2, intro, children }: DocSectionProps) {
+  const Heading = level === 3 ? 'h3' : 'h2';
   return (
-    <section className="doc-section">
-      <h2 className="doc-section-title">{title}</h2>
+    <section id={id} className={`doc-section doc-section--h${level}`}>
+      <Heading className={`doc-section-title doc-section-title--h${level}`}>{title}</Heading>
       {intro ? <p className="doc-section-intro">{intro}</p> : null}
       {children}
     </section>
@@ -39,12 +60,7 @@ export function Prose({ children }: { children: ReactNode }) {
   return <p className="doc-prose">{children}</p>;
 }
 
-interface SwatchProps {
-  color: ColorToken;
-  /** Show a border for very light swatches so they read against the page. */
-}
-
-export function Swatch({ color }: SwatchProps) {
+export function Swatch({ color }: { color: ColorToken }) {
   const light = isLight(color.hex);
   return (
     <div className="doc-swatch">
@@ -57,9 +73,6 @@ export function Swatch({ color }: SwatchProps) {
       <div className="doc-swatch-meta">
         <span className="doc-swatch-name">{color.name}</span>
         <span className="doc-swatch-use">{color.use}</span>
-        {color.logoOn ? (
-          <span className="doc-swatch-tag">L mark: {color.logoOn}</span>
-        ) : null}
       </div>
     </div>
   );
@@ -76,7 +89,13 @@ export function SwatchGrid({ colors }: { colors: ColorToken[] }) {
 }
 
 /** A surface-pair + accent specimen (the official palette "stripes"). */
-export function PairingRow({ pairing, colorFor }: { pairing: ColorPairing; colorFor: (name: string) => string }) {
+export function PairingRow({
+  pairing,
+  colorFor,
+}: {
+  pairing: ColorPairing;
+  colorFor: (name: string) => string;
+}) {
   return (
     <div className="doc-pairing">
       <div className="doc-pairing-surfaces">
@@ -138,7 +157,7 @@ export function TokenTable({ columns, rows }: TokenTableProps) {
   );
 }
 
-/** Inline monospace token chip, e.g. for a hex value or px. */
+/** Inline token chip, e.g. for a hex value or px. */
 export function Token({ children }: { children: ReactNode }) {
   return <code className="doc-token">{children}</code>;
 }

@@ -90,8 +90,15 @@
   font-weight: 600;
 }
 
-.sidebar-link--parent-active {
-  color: var(--color-accent);
+/* The section page you're currently on. */
+.sidebar-link--category-active {
+  color: var(--color-text-primary);
+}
+
+/* The in-page section currently scrolled into view. */
+.sidebar-link--section-active {
+  color: var(--color-text-primary);
+  font-weight: 600;
 }
 
 /* Top-level items without children */

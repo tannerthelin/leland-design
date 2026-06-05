@@ -6,13 +6,26 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  scroll-margin-top: var(--space-8);
 }
 
 .doc-section-title {
   font-family: var(--font-heading);
-  font-size: 1.75rem;
   font-weight: 500;
   color: var(--color-text-primary);
+}
+
+.doc-section-title--h2 {
+  font-size: 1.75rem;
+}
+
+.doc-section-title--h3 {
+  font-size: 1.25rem;
+}
+
+/* Nested sub-sections sit slightly tighter under their parent. */
+.doc-section--h3 {
+  gap: var(--space-4);
 }
 
 .doc-section-intro {
@@ -60,15 +73,16 @@
 }
 
 .doc-swatch-hex {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
 }
 
 .doc-swatch-meta {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
   padding: var(--space-4);
 }
 
@@ -77,20 +91,14 @@
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--color-text-primary);
+  flex-shrink: 0;
 }
 
 .doc-swatch-use {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-}
-
-.doc-swatch-tag {
-  margin-top: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  flex: 1;
+  text-align: right;
+  font-size: 0.8125rem;
+  line-height: 1.45;
   color: var(--color-text-secondary);
 }
 
@@ -176,7 +184,7 @@
 /* --- Inline token ---------------------------------------------------------- */
 
 .doc-token {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
