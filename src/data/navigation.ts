@@ -20,6 +20,8 @@ export const topNav: TopNavItem[] = [
 ];
 
 import logoThumbnail from '../assets/thumbnails/Logo-Thumbnail.png';
+import fontsThumbnail from '../assets/thumbnails/fonts-thumbnail.png';
+import colorsThumbnail from '../assets/thumbnails/colors-thumbnial.png';
 
 export const sidebarNav: Record<string, NavItem[]> = {
   '/design-at-leland': [
@@ -33,19 +35,11 @@ export const sidebarNav: Record<string, NavItem[]> = {
     {
       label: 'Color',
       path: '/foundations/color',
+      thumbnail: colorsThumbnail,
       children: [
         { label: 'Core colors', path: '/foundations/color', anchor: 'core-colors' },
-        { label: 'Secondary colors', path: '/foundations/color', anchor: 'secondary-colors' },
-        { label: 'Type and color', path: '/foundations/color', anchor: 'type-and-color' },
-        {
-          label: 'Product colors',
-          path: '/foundations/color',
-          anchor: 'product-colors',
-          children: [
-            { label: 'Theming', path: '/foundations/color', anchor: 'theming' },
-            { label: 'Color accessibility', path: '/foundations/color', anchor: 'color-accessibility' },
-          ],
-        },
+        { label: 'Usage', path: '/foundations/color', anchor: 'usage' },
+        { label: 'Product colors', path: '/foundations/color', anchor: 'product-colors' },
       ],
     },
     { label: 'Typography', path: '/foundations/typography' },
@@ -103,6 +97,16 @@ export const sidebarNav: Record<string, NavItem[]> = {
         { label: 'Full logo', path: '/resources/logo', anchor: 'full-logo' },
         { label: 'Icon', path: '/resources/logo', anchor: 'icon' },
         { label: 'Usage guidelines', path: '/resources/logo', anchor: 'usage-guidelines' },
+      ],
+    },
+    {
+      label: 'Fonts',
+      path: '/resources/fonts',
+      thumbnail: fontsThumbnail,
+      children: [
+        { label: 'Typefaces', path: '/resources/fonts', anchor: 'typefaces' },
+        { label: 'Usage guidelines', path: '/resources/fonts', anchor: 'usage-guidelines' },
+        { label: 'Type scale', path: '/resources/fonts', anchor: 'type-scale' },
       ],
     },
     { label: 'Design tokens', path: '/resources/design-tokens' },

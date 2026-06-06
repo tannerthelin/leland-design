@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import SectionIndex from './pages/SectionIndex';
 import GenericPage from './pages/GenericPage';
 import LogoPage from './pages/LogoPage';
+import FontsPage from './pages/FontsPage';
 import Logo from './pages/foundations/Logo';
 import Color from './pages/foundations/Color';
 import Typography from './pages/foundations/Typography';
@@ -50,6 +51,7 @@ export default function App() {
             <Route path="/patterns/*" element={<GenericPage />} />
             <Route path="/resources" element={<SectionIndex />} />
             <Route path="/resources/logo" element={<LogoPage />} />
+            <Route path="/resources/fonts" element={<FontsPage />} />
             <Route path="/resources/*" element={<GenericPage />} />
           </Routes>
         </div>

@@ -20,11 +20,11 @@ export interface ColorToken {
 
 /** Primary brand colors — each pairs with the Leland L mark. */
 export const primaryColors: ColorToken[] = [
-  { name: 'Yellow', key: 'yellow', hex: '#F5C84B', use: 'Primary brand spot — warm gold. Covers and key CTAs.', logoOn: 'black' },
-  { name: 'Blue', key: 'blue', hex: '#7BA4E0', use: 'Bright sky blue — hopeful, open. Hero color fields.', logoOn: 'black' },
-  { name: 'Cream', key: 'cream', hex: '#F2EBDD', use: 'Warm off-white — primary surface, soft background.', logoOn: 'black' },
-  { name: 'Tan', key: 'tan', hex: '#E5C9A8', use: 'Warm tan / sand — secondary surface.', logoOn: 'black' },
-  { name: 'Slate', key: 'slate', hex: '#8B9CA6', use: 'Cool slate blue-gray — neutral accent.', logoOn: 'white' },
+  { name: 'Yellow', key: 'yellow', hex: '#FFD96F', use: 'Primary brand spot — warm gold. Covers and key CTAs.', logoOn: 'black' },
+  { name: 'Blue', key: 'blue', hex: '#80ACED', use: 'Bright sky blue — hopeful, open. Hero color fields.', logoOn: 'black' },
+  { name: 'Cream', key: 'cream', hex: '#F3F1E6', use: 'Warm off-white — primary surface, soft background.', logoOn: 'black' },
+  { name: 'Tan', key: 'tan', hex: '#EBD4B5', use: 'Warm tan / sand — secondary surface.', logoOn: 'black' },
+  { name: 'Slate', key: 'slate', hex: '#869AA6', use: 'Cool slate blue-gray — neutral accent.', logoOn: 'white' },
   { name: 'White', key: 'white', hex: '#FFFFFF', use: 'Clean white background.', logoOn: 'black' },
 ];
 
@@ -37,9 +37,10 @@ export const secondaryColors: ColorToken[] = [
 
 /** Ink / type colors. */
 export const inkColors: ColorToken[] = [
-  { name: 'Black', key: 'black', hex: '#000000', use: 'Type and logo on light surfaces.' },
-  { name: 'Text primary', key: 'text-primary', hex: '#1A1A1A', use: 'Body headings.' },
-  { name: 'Text secondary', key: 'text-secondary', hex: '#4C4C4C', use: 'Captions and secondary copy.' },
+  { name: 'Dark gray', key: 'dark-gray', hex: '#222222', use: 'Headings and primary copy.' },
+  { name: 'Light gray', key: 'light-gray', hex: '#4C4C4C', use: 'Secondary copy and captions.' },
+  { name: 'Extra-light gray', key: 'extra-light-gray', hex: '#767676', use: 'Tertiary text and placeholders.' },
+  { name: 'Gray hover', key: 'gray-hover', hex: 'rgba(34, 34, 34, 0.05)', use: 'Hover and pressed states.' },
 ];
 
 /**
@@ -72,11 +73,11 @@ export interface UsageWeight {
 
 export const colorUsage: UsageWeight[] = [
   { name: 'White', key: 'white', hex: '#FFFFFF', weight: 60 },
-  { name: 'Yellow', key: 'yellow', hex: '#F5C84B', weight: 12 },
-  { name: 'Blue', key: 'blue', hex: '#7BA4E0', weight: 12 },
-  { name: 'Cream', key: 'cream', hex: '#F2EBDD', weight: 7 },
-  { name: 'Tan', key: 'tan', hex: '#E5C9A8', weight: 4 },
-  { name: 'Slate', key: 'slate', hex: '#8B9CA6', weight: 3 },
+  { name: 'Yellow', key: 'yellow', hex: '#FFD96F', weight: 12 },
+  { name: 'Blue', key: 'blue', hex: '#80ACED', weight: 12 },
+  { name: 'Cream', key: 'cream', hex: '#F3F1E6', weight: 7 },
+  { name: 'Tan', key: 'tan', hex: '#EBD4B5', weight: 4 },
+  { name: 'Slate', key: 'slate', hex: '#869AA6', weight: 3 },
   { name: 'Rust', key: 'rust', hex: '#B85A2B', weight: 1 },
   { name: 'Forest', key: 'forest', hex: '#1F5340', weight: 0.7 },
   { name: 'Lavender', key: 'lavender', hex: '#9685A8', weight: 0.3 },

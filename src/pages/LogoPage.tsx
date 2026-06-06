@@ -108,7 +108,7 @@ export default function LogoPage() {
       description="Download the Leland logo in various formats and color variants. Use SVG for digital and print applications, and PNG when a raster format is required."
       heroImage={logoHero}
     >
-      <section id="full-logo" className="logo-section">
+      <section id="full-logo" className="logo-section logo-section--compact">
         <div className="logo-section-header">
           <h2 className="logo-section-title">Full logo</h2>
           <p className="logo-section-description">
@@ -122,7 +122,7 @@ export default function LogoPage() {
         </div>
       </section>
 
-      <section id="icon" className="logo-section">
+      <section id="icon" className="logo-section logo-section--compact">
         <div className="logo-section-header">
           <h2 className="logo-section-title">Icon</h2>
           <p className="logo-section-description">

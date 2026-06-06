@@ -1,0 +1,208 @@
+/* Fonts page sections — mirrors LogoPage section/subsection pattern */
+.fonts-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.fonts-section--compact {
+  gap: 24px;
+}
+
+.fonts-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+}
+
+.fonts-section-title {
+  font-family: var(--font-heading);
+  font-size: 2.75rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  width: 50%;
+}
+
+.fonts-section-description {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  width: 50%;
+}
+
+/* Subsections */
+.fonts-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+
+.fonts-subsection-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  padding-bottom: 24px;
+}
+
+.fonts-subsection-title {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  width: 50%;
+}
+
+.fonts-subsection-description {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #767676;
+  width: 50%;
+}
+
+/* Font specimen display */
+.fonts-specimen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-8);
+  background-color: var(--color-surface);
+  border-radius: 12px;
+  min-height: 200px;
+}
+
+.fonts-specimen-text {
+  font-size: 72px;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.fonts-specimen-text--heading {
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+.fonts-specimen-text--body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Download list */
+.fonts-download-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fonts-download-row {
+  display: flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.fonts-download-row:last-child {
+  border-bottom: none;
+}
+
+.fonts-download-weight {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.fonts-download-sample {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fonts-download-sample--heading {
+  font-family: var(--font-heading);
+}
+
+.fonts-download-sample--body {
+  font-family: var(--font-body);
+}
+
+.fonts-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.fonts-download-link:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+/* Placeholder for guideline content */
+.fonts-guideline-placeholder {
+  width: 100%;
+  height: 400px;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.02) 10px,
+      rgba(0, 0, 0, 0.02) 20px
+    );
+}
+
+/* Type scale table */
+.fonts-scale-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fonts-scale-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.fonts-scale-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  vertical-align: baseline;
+}
+
+.fonts-scale-table tr:last-child td {
+  border-bottom: none;
+}
+
+.fonts-scale-sample {
+  font-family: var(--font-heading);
+}

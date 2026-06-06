@@ -5,7 +5,11 @@
 .doc-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-16);
+}
+
+.doc-section--compact {
+  gap: 24px;
   scroll-margin-top: var(--space-8);
 }
 
@@ -28,7 +32,7 @@
 }
 
 .doc-section-title--h2 {
-  font-size: 2.25rem;
+  font-size: 2.75rem;
 }
 
 .doc-section-title--h3 {
@@ -46,8 +50,12 @@
 /* Sub-sections (level 3) are separated by a rule with generous padding. */
 .doc-section--h3 {
   gap: var(--space-5);
-  padding-top: var(--space-8);
+  padding-top: var(--space-16);
   border-top: 1px solid var(--color-border);
+}
+
+.doc-section--h3 .doc-section-header {
+  padding-bottom: 24px;
 }
 
 .doc-section--h3 .doc-section-intro {
@@ -85,11 +93,11 @@
 .doc-swatch {
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--color-border-subtle);
+  border: none;
   background-color: var(--color-bg);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 }
 
 .doc-swatch-chip {
@@ -100,7 +108,7 @@
 }
 
 .doc-swatch-chip--light {
-  box-shadow: inset 0 0 0 1px var(--color-border);
+  box-shadow: none;
 }
 
 .doc-swatch-hex {
@@ -228,7 +236,7 @@
 
 .color-square {
   aspect-ratio: 1 / 1;
-  border-radius: 12px;
+  border-radius: 0;
   padding: var(--space-5);
   display: flex;
   flex-direction: column;
@@ -237,7 +245,7 @@
 }
 
 .color-square--light {
-  box-shadow: inset 0 0 0 1px var(--color-border);
+  box-shadow: none;
 }
 
 .color-square-name {
@@ -264,24 +272,9 @@
   opacity: 0.8;
 }
 
-/* Hero tiles read as the brand's lead colours. */
+/* Hero tiles — same text style as other squares, just more padding. */
 .color-square--hero {
   padding: var(--space-8);
-}
-
-.color-square--hero .color-square-name {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 2rem;
-}
-
-.color-square--hero .color-square-hex {
-  font-size: 1rem;
-}
-
-.color-square--hero .color-square-use {
-  font-size: 0.9375rem;
-  max-width: 28ch;
 }
 
 @media (max-width: 720px) {

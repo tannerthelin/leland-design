@@ -31,7 +31,7 @@
 }
 
 .page-hero {
-  margin-bottom: var(--space-12);
+  margin-bottom: 192px;
 }
 
 .page-hero-img {
@@ -42,7 +42,7 @@
 .page-body {
   display: flex;
   flex-direction: column;
-  gap: 96px;
+  gap: 192px;
 }
 
 /* Placeholder content blocks */

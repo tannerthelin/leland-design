@@ -22,8 +22,11 @@ function relativeLuminance(hex: string): number {
 }
 
 /** True when a color is light enough to need dark text on top of it. */
-export function isLight(hex: string): boolean {
-  return relativeLuminance(hex) > 0.5;
+export function isLight(color: string): boolean {
+  // rgba with very low opacity is effectively transparent over a white page.
+  const rgbaMatch = color.match(/rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*([\d.]+)\s*\)/);
+  if (rgbaMatch && parseFloat(rgbaMatch[1]) < 0.5) return true;
+  return relativeLuminance(color) > 0.5;
 }
 
 /** WCAG contrast ratio between two colors (1–21). */
@@ -72,7 +75,7 @@ export function Swatch({ color }: { color: ColorToken }) {
     <div className="doc-swatch">
       <div
         className={`doc-swatch-chip ${light ? 'doc-swatch-chip--light' : ''}`}
-        style={{ backgroundColor: color.hex, color: light ? '#1A1A1A' : '#FFFFFF' }}
+        style={{ backgroundColor: color.hex, color: light ? '#222222' : '#FFFFFF' }}
       >
         <span className="doc-swatch-hex">{color.hex.toUpperCase()}</span>
       </div>
@@ -114,7 +117,7 @@ export function ColorSquare({
       className={`color-square ${hero ? 'color-square--hero' : ''} ${
         light ? 'color-square--light' : ''
       }`}
-      style={{ backgroundColor: color.hex, color: light ? '#1A1A1A' : '#FFFFFF' }}
+      style={{ backgroundColor: color.hex, color: light ? '#222222' : '#FFFFFF' }}
     >
       <span className="color-square-name">{color.name}</span>
       <div className="color-square-foot">
@@ -143,7 +146,7 @@ export function UsageStrip({ items }: { items: UsageWeight[] }) {
             <div
               key={i.key}
               className={`usage-seg ${light ? 'usage-seg--light' : ''}`}
-              style={{ width: `${pct}%`, backgroundColor: i.hex, color: light ? '#1A1A1A' : '#FFFFFF' }}
+              style={{ width: `${pct}%`, backgroundColor: i.hex, color: light ? '#222222' : '#FFFFFF' }}
               title={`${i.name} · ${pct < 1 ? '<1' : Math.round(pct)}%`}
             >
               {pct >= 8 ? <span className="usage-seg-label">{i.name}</span> : null}
@@ -191,7 +194,7 @@ export function PairingRow({
             <div
               key={surface}
               className="doc-pairing-surface"
-              style={{ backgroundColor: hex, color: light ? '#1A1A1A' : '#FFFFFF' }}
+              style={{ backgroundColor: hex, color: light ? '#222222' : '#FFFFFF' }}
             >
               {surface}
             </div>

@@ -5,7 +5,6 @@ import {
   PairingRow,
   TokenTable,
   Token,
-  UsageStrip,
   contrastRatio,
   isLight,
 } from '../../components/docs';
@@ -17,15 +16,15 @@ import {
   secondaryColors,
   inkColors,
   colorPairings,
-  colorUsage,
 } from '../../data/tokens';
+import colorsHero from '../../assets/hero-images/colors-hero.png';
 import './foundations.css';
 
 const ALL = [...primaryColors, ...secondaryColors];
 const colorFor = (name: string) => ALL.find((c) => c.name === name)?.hex ?? '#000000';
 const byKey = (key: string) => primaryColors.find((c) => c.key === key)!;
 
-const INK = '#1A1A1A';
+const INK = '#222222';
 const WHITE = '#FFFFFF';
 
 /** Yellow and blue lead the brand; the rest are surfaces. */
@@ -36,11 +35,8 @@ const typeSurfaces = ['Yellow', 'Blue', 'Cream', 'Tan', 'Slate', 'White', 'Fores
 
 const SECTION_IDS = [
   'core-colors',
-  'secondary-colors',
-  'type-and-color',
+  'usage',
   'product-colors',
-  'theming',
-  'color-accessibility',
 ];
 
 export default function Color() {
@@ -56,26 +52,9 @@ export default function Color() {
   return (
     <PageContent
       title="Color"
-      description="Leland's 2026 palette is warm and editorial — built around a gold yellow and an open sky blue, grounded by cream and tan surfaces. Green from the legacy product brand is retired."
-      bodyClassName="page-body--spacious"
+      description="Leland's palette is warm and intentional — yellow and blue lead, while neutral surfaces keep things calm and legible. Below is guidance on what each color is for and how to combine them."
+      heroImage={colorsHero}
     >
-      <p className="doc-lead">
-        Color is one of the most recognizable parts of the brand, so we use it with intent. Warm
-        tones make Leland feel human and optimistic; yellow and blue do the heavy lifting while the
-        rest of the palette keeps things calm and legible. The guidance below covers what each color
-        is for and how to combine them.
-      </p>
-
-      <div className="usage-block">
-        <h3 className="doc-section-title doc-section-title--h3">Palette balance</h3>
-        <p className="doc-prose">
-          White does most of the work — it's the canvas the brand lives on. Yellow and blue come in
-          as splashes that draw the eye, and the remaining colors appear sparingly, as accents
-          rather than fields. This balance keeps Leland feeling open and uncluttered.
-        </p>
-        <UsageStrip items={colorUsage} />
-      </div>
-
       <DocSection
         id="core-colors"
         title="Core colors"
@@ -101,10 +80,22 @@ export default function Color() {
 
         <DocSection
           level={3}
+          title="Secondary colors"
+          intro="Rust, forest, and lavender add depth and contrast. Use them in small doses — an underline, an icon, a single detail — never as a primary surface. Each one is tuned to a specific pairing."
+        >
+          <div className="color-grid color-grid--surfaces">
+            {secondaryColors.map((c) => (
+              <ColorSquare key={c.key} color={c} showUse />
+            ))}
+          </div>
+        </DocSection>
+
+        <DocSection
+          level={3}
           title="Ink"
           intro="Type sits on warm, light surfaces. Reserve pure black for the logo and the heaviest type; most copy uses the softer text scale for a gentler feel."
         >
-          <div className="color-grid color-grid--small">
+          <div className="color-grid color-grid--surfaces">
             {inkColors.map((c) => (
               <ColorSquare key={c.key} color={c} />
             ))}
@@ -113,16 +104,10 @@ export default function Color() {
       </DocSection>
 
       <DocSection
-        id="secondary-colors"
-        title="Secondary colors"
-        intro="Rust, forest, and lavender add depth and contrast. Use them in small doses — an underline, an icon, a single detail — never as a primary surface. Each one is tuned to a specific pairing."
+        id="usage"
+        title="Usage"
+        intro="Guidelines for combining and applying the palette across surfaces, type, and interactive elements."
       >
-        <div className="color-grid color-grid--surfaces">
-          {secondaryColors.map((c) => (
-            <ColorSquare key={c.key} color={c} showUse />
-          ))}
-        </div>
-
         <DocSection
           level={3}
           title="Pairings"
@@ -134,31 +119,31 @@ export default function Color() {
             ))}
           </div>
         </DocSection>
-      </DocSection>
 
-      <DocSection
-        id="type-and-color"
-        title="Type and color"
-        intro="Legibility comes first. Choose the text color with the most contrast against its surface: ink on the warm, light colors; white on slate and the darker accents."
-      >
-        <div className="foundations-type-color-grid">
-          {typeSurfaces.map((name) => {
-            const hex = colorFor(name);
-            const onDark = !isLight(hex);
-            return (
-              <div
-                key={name}
-                className="foundations-type-color-tile"
-                style={{ backgroundColor: hex, color: onDark ? WHITE : INK }}
-              >
-                <span className="foundations-type-color-heading">Aa</span>
-                <span className="foundations-type-color-body">
-                  {onDark ? 'White' : 'Ink'} text on {name}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+        <DocSection
+          level={3}
+          title="Type and color"
+          intro="Legibility comes first. Choose the text color with the most contrast against its surface: ink on the warm, light colors; white on slate and the darker accents."
+        >
+          <div className="foundations-type-color-grid">
+            {typeSurfaces.map((name) => {
+              const hex = colorFor(name);
+              const onDark = !isLight(hex);
+              return (
+                <div
+                  key={name}
+                  className="foundations-type-color-tile"
+                  style={{ backgroundColor: hex, color: onDark ? WHITE : INK }}
+                >
+                  <span className="foundations-type-color-heading">Aa</span>
+                  <span className="foundations-type-color-body">
+                    {onDark ? 'White' : 'Ink'} text on {name}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </DocSection>
       </DocSection>
 
       <DocSection
