@@ -6,6 +6,22 @@
   padding: var(--space-5) var(--space-8);
 }
 
+/* Logo — hidden on desktop, shown on mobile */
+.content-header-logo {
+  display: none;
+  transition: opacity var(--transition-fast);
+}
+
+.content-header-logo:hover {
+  opacity: 0.7;
+}
+
+.content-header-logo img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+
 .content-header-nav {
   display: flex;
   align-items: center;
@@ -33,6 +49,12 @@
   font-weight: 600;
 }
 
+.content-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
 .content-header-search {
   display: flex;
   align-items: center;
@@ -50,4 +72,100 @@
 
 .content-header-search:hover {
   color: var(--color-text-primary);
+}
+
+/* Hamburger — hidden on desktop */
+.content-header-hamburger {
+  display: none;
+}
+
+/* =========================================================================
+   Mobile (≤ 768px)
+   ========================================================================= */
+@media (max-width: 768px) {
+  .content-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .content-header-logo {
+    display: block;
+  }
+
+  .content-header-nav {
+    display: none;
+  }
+
+  .content-header-hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .content-header-hamburger-line {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: var(--color-text-primary);
+    border-radius: 1px;
+    transition: transform var(--transition-base), opacity var(--transition-base);
+    transform-origin: center;
+  }
+
+  /* Animate to X when open */
+  .content-header-hamburger--open .content-header-hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .content-header-hamburger--open .content-header-hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .content-header-hamburger--open .content-header-hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Mobile dropdown menu */
+  .mobile-menu {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-2) 0 var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .mobile-menu-link {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    padding: var(--space-3) var(--space-4);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .mobile-menu-link:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+  }
+
+  .mobile-menu-link--active {
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
 }

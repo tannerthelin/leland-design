@@ -158,3 +158,29 @@
       rgba(0, 0, 0, 0.02) 20px
     );
 }
+
+@media (max-width: 768px) {
+  .logo-section-header {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .logo-section-title,
+  .logo-section-description {
+    width: 100%;
+  }
+
+  .logo-subsection-header {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .logo-subsection-title,
+  .logo-subsection-description {
+    width: 100%;
+  }
+
+  .logo-grid {
+    grid-template-columns: 1fr;
+  }
+}

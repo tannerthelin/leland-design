@@ -63,7 +63,7 @@
   color: #767676;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .doc-section-header {
     flex-direction: column;
     gap: var(--space-3);
@@ -277,7 +277,7 @@
   padding: var(--space-8);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .color-grid--hero {
     grid-template-columns: 1fr;
   }

@@ -9,6 +9,24 @@
 .page-content-inner {
 }
 
+/* Back button — hidden on desktop, shown on mobile */
+.page-back-link {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  margin-bottom: var(--space-4);
+  transition: color var(--transition-fast);
+}
+
+.page-back-link:hover {
+  color: var(--color-text-primary);
+}
+
 .page-header {
   margin-bottom: var(--space-10);
 }
@@ -43,6 +61,32 @@
   display: flex;
   flex-direction: column;
   gap: 192px;
+}
+
+@media (max-width: 768px) {
+  .page-content {
+    margin-top: var(--space-8);
+  }
+
+  .page-back-link {
+    display: inline-flex;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+  }
+
+  .page-description {
+    font-size: 1.0625rem;
+  }
+
+  .page-hero {
+    margin-bottom: var(--space-16);
+  }
+
+  .page-body {
+    gap: var(--space-16);
+  }
 }
 
 /* Placeholder content blocks */

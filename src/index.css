@@ -157,6 +157,12 @@ ul {
   list-style: none;
 }
 
+@media (max-width: 768px) {
+  #root {
+    flex-direction: column;
+  }
+}
+
 /* Utility */
 .visually-hidden {
   position: absolute;

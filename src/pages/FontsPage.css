@@ -206,3 +206,25 @@
 .fonts-scale-sample {
   font-family: var(--font-heading);
 }
+
+@media (max-width: 768px) {
+  .fonts-section-header {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .fonts-section-title,
+  .fonts-section-description {
+    width: 100%;
+  }
+
+  .fonts-subsection-header {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .fonts-subsection-title,
+  .fonts-subsection-description {
+    width: 100%;
+  }
+}
