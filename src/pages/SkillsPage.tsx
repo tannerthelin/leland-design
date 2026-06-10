@@ -28,7 +28,7 @@ export default function SkillsPage() {
   return (
     <PageContent
       title="Skills"
-      description="Claude Code skills for generating on-brand assets."
+      description="AI skills for generating on-brand assets."
     >
       <section id="skills" className="skills-section skills-section--compact">
         <div className="skills-grid">
