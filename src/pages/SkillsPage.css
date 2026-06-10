@@ -51,6 +51,14 @@
   color: var(--color-text-secondary);
 }
 
+.skill-subtext-line {
+  display: block;
+}
+
+.skill-subtext-line + .skill-subtext-line {
+  margin-top: 0.6em;
+}
+
 .skill-card-subtext code {
   font-family: var(--font-mono, monospace);
   font-size: 0.8125rem;
