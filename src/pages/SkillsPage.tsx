@@ -48,7 +48,8 @@ export default function SkillsPage() {
               </div>
             </div>
             <p className="skill-card-subtext">
-              To use this skill, download the ZIP and place it in your <code>.claude/skills</code> folder, then invoke it with <code>/email-builder</code> in Claude Code.
+              <span className="skill-subtext-line"><strong>Desktop app:</strong> Rename the zip to <code>Email-builder.skill</code> and drag it into Settings → Capabilities → Skills.</span>
+              <span className="skill-subtext-line"><strong>Claude Code (CLI):</strong> Unzip and place the <code>Email-builder</code> folder in <code>~/.claude/skills/</code>, then invoke it with <code>/email-builder</code> or by describing what you need.</span>
             </p>
           </div>
           <div className="skill-card-column">
