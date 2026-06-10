@@ -22,6 +22,7 @@ export const topNav: TopNavItem[] = [
 import logoThumbnail from '../assets/thumbnails/Logo-Thumbnail.png';
 import fontsThumbnail from '../assets/thumbnails/fonts-thumbnail.png';
 import colorsThumbnail from '../assets/thumbnails/colors-thumbnial.png';
+import skillsThumbnail from '../assets/thumbnails/skills-thumbnail.png';
 
 export const sidebarNav: Record<string, NavItem[]> = {
   '/design-at-leland': [
@@ -109,7 +110,7 @@ export const sidebarNav: Record<string, NavItem[]> = {
         { label: 'Type scale', path: '/resources/fonts', anchor: 'type-scale' },
       ],
     },
-    { label: 'Skills', path: '/resources/skills' },
+    { label: 'Skills', path: '/resources/skills', thumbnail: skillsThumbnail },
     { label: 'Design tokens', path: '/resources/design-tokens' },
     { label: 'Figma libraries', path: '/resources/figma-libraries' },
     { label: 'Contributing', path: '/resources/contributing' },
