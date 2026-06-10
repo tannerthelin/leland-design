@@ -109,6 +109,7 @@ export const sidebarNav: Record<string, NavItem[]> = {
         { label: 'Type scale', path: '/resources/fonts', anchor: 'type-scale' },
       ],
     },
+    { label: 'Skills', path: '/resources/skills' },
     { label: 'Design tokens', path: '/resources/design-tokens' },
     { label: 'Figma libraries', path: '/resources/figma-libraries' },
     { label: 'Contributing', path: '/resources/contributing' },
